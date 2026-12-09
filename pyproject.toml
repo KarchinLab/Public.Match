@@ -11,13 +11,8 @@ requires-python = ">=3.10"
 dependencies = [
     "pandas",
     "numpy",
-    "scipy",
-    "biopython",
-    "requests",
-    "tqdm",
-    "parasail",
-    "openpyxl",
-    "pyarrow",
+    "openpyxl",  # pandas.read_excel for IEDB / CEDAR / NeoTCR .xlsx files
+    "pyarrow",   # parquet reference cache
 ]
 
 [project.optional-dependencies]
