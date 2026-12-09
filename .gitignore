@@ -20,3 +20,8 @@ Databases/OTS/*.tsv
 Databases/OTS/*.gz
 Databases/OTS/*.fasta
 Databases/OTS/bulk_download.sh
+
+# Reference cache built on first run (regenerated from Databases/ source files)
+Databases/reference_cache.parquet
+# Default CLI output
+public_match_results.csv
