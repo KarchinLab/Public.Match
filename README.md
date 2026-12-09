@@ -84,7 +84,7 @@ python scripts/update_databases.py                 # update all auto-updatable D
 python scripts/update_databases.py --db vdjdb mcpas
 ```
 
-VDJdb, McPAS-TCR, MixTCRpred and BATCAVE download automatically; `10x` re-runs the reshape step (`scripts/reshape_10x_dcode.py`). IEDB must be exported manually from the [IEDB receptor search](https://www.iedb.org/receptor_search.php) and saved as `Databases/IEDB/iedb.xlsx`. CEDAR and NeoTCR are static files committed to the repo.
+VDJdb, McPAS-TCR, MixTCRpred and BATCAVE download automatically; `10x` re-runs the reshape step (`scripts/reshape_10x_dcode.py`). IEDB and CEDAR must be exported by hand (from the [IEDB receptor search](https://www.iedb.org/receptor_search.php) and [CEDAR](https://cedar.iedb.org)) and saved as `Databases/IEDB/iedb.xlsx` and `Databases/CEDAR/cedar.xlsx`. NeoTCR is a static 2022 snapshot. `--list` prints the steps for each database that has to be updated by hand.
 
 **After updating any database, delete the reference cache** (see [Reference cache](#reference-cache)) so the web app picks up the new data.
 

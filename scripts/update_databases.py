@@ -13,6 +13,9 @@ Usage
 Manual-only databases (printed as reminders):
   IEDB     — export from https://www.iedb.org/receptor_search.php
              (Receptor full export → save as Databases/IEDB/iedb.xlsx)
+  CEDAR    — export from https://cedar.iedb.org (receptor search → Excel)
+             saved as Databases/CEDAR/cedar.xlsx
+  NeoTCR   — static 2022 snapshot; replace the xlsx by hand if a new release appears
   OTS      — see Databases/OTS/README.md for bulk_download.sh instructions
   10xDcode — static dataset, no upstream updates expected
 """
@@ -77,6 +80,19 @@ MANUAL_DATABASES = {
         "  → Go to https://www.iedb.org/receptor_search.php\n"
         "  → Export all TCR records as Excel\n"
         "  → Save to Databases/IEDB/iedb.xlsx"
+    ),
+    "cedar": (
+        "CEDAR receptor export (cancer epitopes; IEDB-style format)\n"
+        "  → Go to https://cedar.iedb.org and run a receptor search for all TCRs\n"
+        "  → Export the results as Excel\n"
+        "  → Save to Databases/CEDAR/cedar.xlsx\n"
+        "  → Delete Databases/reference_cache.parquet so the web app reloads it"
+    ),
+    "neotcr": (
+        "NeoTCR (neoantigen-reactive TCRs) — static snapshot dated 2022-12-20\n"
+        "  → No automatic source; if a newer release is published, replace\n"
+        "    Databases/NeoTCR/NeoTCR data-20221220.xlsx and update\n"
+        "    NEOTCR_PATH in public_match/parsers/neotcr.py if the filename changes"
     ),
     "ots": (
         "OTS (Oxford Tonsil Study — 1.6M paired αβ)\n"
