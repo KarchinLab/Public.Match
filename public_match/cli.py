@@ -30,7 +30,7 @@ from typing import Literal
 
 import pandas as pd
 
-from public_match.database import load_databases, ALL_DBS
+from public_match.database import load_databases, ALL_DBS, DB_ALIASES, normalize_db_names
 from public_match.matcher import match
 
 _FASTA_EXTENSIONS = {".fasta", ".fa", ".faa", ".fas"}
@@ -201,7 +201,7 @@ def main():
                         help="Input file: FASTA (.fasta/.fa) or tabular (.tsv/.csv)")
     parser.add_argument("--output", "-o", default=Path("public_match_results.csv"), type=Path,
                         help="Output CSV file (default: public_match_results.csv)")
-    parser.add_argument("--db", nargs="+", default=ALL_DBS, choices=ALL_DBS,
+    parser.add_argument("--db", nargs="+", default=ALL_DBS, choices=ALL_DBS + list(DB_ALIASES),
                         help=f"Databases to search (default: all). Choices: {ALL_DBS}")
     parser.add_argument("--method", default="blosum", choices=["exact", "blosum", "edit"],
                         help="Matching method (default: blosum)")
@@ -227,6 +227,7 @@ def main():
                               help="CDR3β column name in custom DB files (auto-detected if omitted)")
 
     args = parser.parse_args()
+    args.db = normalize_db_names(args.db)
 
     if not args.input.exists():
         sys.exit(f"Error: input file not found: {args.input}")

@@ -62,7 +62,7 @@ DATABASES = {
         "filename": None,
         "post": None,
     },
-    "tenx": {
+    "10x": {
         "description": "10x Dcode — 4-donor pMHC-barcoded T cells (reshape only)",
         "url": None,  # static; re-runs reshape script
         "dest": ROOT / "Databases/10xDcode",
@@ -176,7 +176,7 @@ def update_db(name: str) -> None:
 
     if name == "batcave":
         _download_batcave(dest)
-    elif name == "tenx":
+    elif name == "10x":
         pass  # static — just run post-process
     elif cfg["url"]:
         out_path = dest / cfg["filename"]()
