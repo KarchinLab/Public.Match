@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "public-match"
+version = "0.1.0"
+description = "Match TCR CDR3 sequences against multiple public TCR–epitope databases."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "numpy",
+    "openpyxl",  # pandas.read_excel for IEDB / CEDAR / NeoTCR .xlsx files
+    "pyarrow",   # parquet reference cache
+]
+
+[project.optional-dependencies]
+app = ["streamlit"]
+
+[project.scripts]
+public-match = "public_match.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["public_match*"]

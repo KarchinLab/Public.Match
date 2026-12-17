@@ -58,11 +58,11 @@ _CDR3B_ALIASES = ["cdr3b","cdr3_beta","cdr3_b","junction_aa","cdr3","CDR3","TRB_
 _CDR3A_ALIASES = ["cdr3a","cdr3_alpha","cdr3_a","TRA_CDR3","cdr3_TRA","junction_aa_alpha"]
 _NAME_ALIASES  = ["name","id","cell_id","barcode","clone_id","sample_id"]
 _SOURCE_LABELS = {
-    "iedb":"IEDB","vdjdb":"VDJdb","mcpas":"McPAS","tenx":"10xDcode",
+    "iedb":"IEDB","vdjdb":"VDJdb","mcpas":"McPAS","10x":"10xDcode",
     "mixtcrpred":"MixTCRpred","batcave":"BATCAVE","neotcr":"NeoTCR","cedar":"CEDAR",
 }
 DB_DISPLAY = {
-    "iedb":"IEDB","vdjdb":"VDJdb","mcpas":"McPAS-TCR","tenx":"10x Genomics",
+    "iedb":"IEDB","vdjdb":"VDJdb","mcpas":"McPAS-TCR","10x":"10x Genomics",
     "mixtcrpred":"MixTCRpred","batcave":"BATCAVE","neotcr":"NeoTCR","cedar":"CEDAR",
 }
 SOURCE_COLORS = {

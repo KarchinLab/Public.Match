@@ -10,7 +10,7 @@ _LOADERS = {
     "iedb":       iedb.load,
     "vdjdb":      vdjdb.load,
     "mcpas":      mcpas.load,
-    "tenx":       tenx.load,
+    "10x":       tenx.load,
     "mixtcrpred": mixtcrpred.load,
     "batcave":    batcave.load,
     "neotcr":     neotcr.load,
@@ -19,11 +19,24 @@ _LOADERS = {
 
 ALL_DBS = list(_LOADERS.keys())
 
+# Alternate names accepted for --db (kept for backward compatibility)
+DB_ALIASES = {"tenx": "10x"}
+
+
+def normalize_db_names(dbs: list[str]) -> list[str]:
+    """Map aliases (e.g. 'tenx') to canonical database keys, preserving order."""
+    out = []
+    for name in dbs:
+        name = DB_ALIASES.get(name, name)
+        if name not in out:
+            out.append(name)
+    return out
+
 _SOURCE_LABELS = {
     "iedb":       "IEDB",
     "vdjdb":      "VDJdb",
     "mcpas":      "McPAS",
-    "tenx":       "10xDcode",
+    "10x":       "10xDcode",
     "mixtcrpred": "MixTCRpred",
     "batcave":    "BATCAVE",
     "neotcr":     "NeoTCR",
@@ -48,6 +61,7 @@ def load_databases(
     chain: Literal["beta", "alpha", "paired"] = "beta",
 ) -> pd.DataFrame:
     """Load databases in parallel and return a unified reference DataFrame."""
+    dbs = normalize_db_names(dbs)
     for name in dbs:
         if name not in _LOADERS:
             raise ValueError(f"Unknown database '{name}'. Choose from: {ALL_DBS}")
@@ -104,6 +118,7 @@ def load_databases_cached(
     Load from parquet cache when available (fast path for beta mode).
     Alpha/paired modes always load from source files (cache covers beta only).
     """
+    dbs = normalize_db_names(dbs)
     for name in dbs:
         if name not in _LOADERS:
             raise ValueError(f"Unknown database '{name}'. Choose from: {ALL_DBS}")
