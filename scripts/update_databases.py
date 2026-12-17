@@ -207,9 +207,10 @@ def update_db(name: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Update Public.Match databases.")
     parser.add_argument(
-        "--db", nargs="+", choices=list(DATABASES.keys()),
+        "--db", nargs="+", type=lambda name: "10x" if name == "tenx" else name,
+        choices=list(DATABASES.keys()),
         default=list(DATABASES.keys()),
-        help="Databases to update (default: all auto-updatable)",
+        help="Databases to update (default: all auto-updatable). tenx is an alias for 10x.",
     )
     parser.add_argument("--list", action="store_true", help="List all databases and exit.")
     args = parser.parse_args()
@@ -224,7 +225,7 @@ def main() -> None:
         return
 
     print("=== Public.Match database updater ===\n")
-    for name in args.db:
+    for name in dict.fromkeys(args.db):
         update_db(name)
 
     print("\n--- Manual updates required ---")
